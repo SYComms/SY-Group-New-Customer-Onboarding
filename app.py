@@ -1,9 +1,10 @@
 """
-Customer Onboarding Form - SY Comms / South Wales Telecoms
+Customer Onboarding Form - SY Comms / SY Plus / South Wales Telecoms
 -----------------------------------------------------------
-One branded form for both companies. The brand comes from the link:
+One branded form for all three companies. The brand comes from the link:
     https://<your-app>.streamlit.app/                -> SY Comms
     https://<your-app>.streamlit.app/?brand=sw       -> South Wales Telecoms
+    https://<your-app>.streamlit.app/?brand=syplus   -> SY Plus
 Optional: &company=Acme%20Ltd pre-fills the business name.
 
 On submit the answers are sent to the Zoho CRM function "onboarding_form_submit",
@@ -40,6 +41,13 @@ BRANDS = {
         "email": "support@southwalestelecoms.co.uk",
         "phone": "01792 004407",
     },
+    "syplus": {
+        "name": "SY Plus",
+        "full": "SY Plus",
+        "logo": "SY<br>PLUS",
+        "email": "hello@syplus.co.uk",
+        "phone": "0333 360 8280",
+    },
 }
 
 PURPLE = "#2d1a6e"
@@ -57,7 +65,13 @@ def qp(name, default=""):
     return v or default
 
 
-brand_key = "sw" if qp("brand", "sy").lower().startswith("sw") else "sy"
+_b = qp("brand", "sy").lower().replace(" ", "")
+if _b.startswith("sw"):
+    brand_key = "sw"
+elif "plus" in _b:
+    brand_key = "syplus"
+else:
+    brand_key = "sy"
 B = BRANDS[brand_key]
 
 st.set_page_config(
